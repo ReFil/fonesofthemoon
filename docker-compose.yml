@@ -192,15 +192,16 @@ services:
             /etc/asterisk/pjsip.conf.template > /etc/asterisk/pjsip.conf &&
         sed -e "s|__SIP_DOMAIN__|${SIP_DOMAIN}|g" \
             -e "s|__ASTERISK_NUMBER__|${ASTERISK_NUMBER}|g" \
-            /etc/asterisk/extensions.conf.template > /etc/asterisk/extensions.conf &&
+            /etc/asterisk/extensions.conf.template > /etc/asterisk/extensions.conf
+
         if [ "${ENABLE_EVENT_SERVER}" == '1' ]; then
           sed -e "s|__EVENT_SIP_SERVER__|${EVENT_SIP_SERVER}|g" \
-            -e "s|__EVENT_ASTERISK_NUMBER__|${EVENT_ASTERISK_NUMBER}|g" \
-            -e "s|__EVENT_ASTERISK_SECRET__|${EVENT_ASTERISK_SECRET}|g" \
-            -e "s|__ASTERISK_PUBLIC_IP__|${ASTERISK_PUBLIC_IP}|g" \
-            -e "s|__EVENT_SIP_SERVER_IP__|${EVENT_SIP_SERVER_IP}|g" \
-            /etc/asterisk/event_server.conf.template >> /etc/asterisk/pjsip.conf
-        fi &&
+              -e "s|__EVENT_ASTERISK_NUMBER__|${EVENT_ASTERISK_NUMBER}|g" \
+              -e "s|__EVENT_ASTERISK_SECRET__|${EVENT_ASTERISK_SECRET}|g" \
+              -e "s|__ASTERISK_PUBLIC_IP__|${ASTERISK_PUBLIC_IP}|g" \
+              -e "s|__EVENT_SIP_SERVER_IP__|${EVENT_SIP_SERVER_IP}|g" \
+              /etc/asterisk/event_server.conf.template >> /etc/asterisk/pjsip.conf
+        fi
         exec /usr/sbin/asterisk -f -vvvdddn
       '
     depends_on:
