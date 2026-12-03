@@ -149,7 +149,7 @@ services:
       - "20000-20100:20000-20100/udp"
     volumes:
       - /mnt/Main/apps/phones-config/asterisk/pjsip.conf.template:/etc/asterisk/pjsip.conf.template
-      - /mnt/Main/apps/phones-config/asterisk/event_server.conf.template:/etc/asterisk/event_server.conf.template
+      - /mnt/Main/apps/phones-config/asterisk/event_server_pjsip.template:/etc/asterisk/event_server_pjsip.template
       - /mnt/Main/apps/phones-config/asterisk/rtp.conf:/etc/asterisk/rtp.conf
       - /mnt/Main/apps/phones-config/asterisk/asterisk.conf:/etc/asterisk/asterisk.conf
       - /mnt/Main/apps/phones-config/asterisk/extensions.conf.template:/etc/asterisk/extensions.conf.template
@@ -200,7 +200,7 @@ services:
               -e "s|__EVENT_ASTERISK_SECRET__|${EVENT_ASTERISK_SECRET}|g" \
               -e "s|__ASTERISK_PUBLIC_IP__|${ASTERISK_PUBLIC_IP}|g" \
               -e "s|__EVENT_SIP_SERVER_IP__|${EVENT_SIP_SERVER_IP}|g" \
-              /etc/asterisk/event_server.conf.template >> /etc/asterisk/pjsip.conf
+              /etc/asterisk/event_server_pjsip.template >> /etc/asterisk/pjsip.conf
         fi
         exec /usr/sbin/asterisk -f -vvvdddn
       '
