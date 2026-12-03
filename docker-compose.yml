@@ -136,6 +136,10 @@ services:
       ASTERISK_NUMBER: ${ASTERISK_NUMBER}
       ASTERISK_PUBLIC_IP: ${ASTERISK_PUBLIC_IP}
       ASTERISK_SIP_PORT: ${ASTERISK_SIP_PORT}
+      ENABLE_EVENT_SERVER: ${ENABLE_EVENT_SERVER} 
+      EVENT_SIP_SERVER: ${EVENT_SIP_SERVER}
+      EVENT_ASTERISK_NUMBER: ${EVENT_ASTERISK_NUMBER}
+      EVENT_ASTERISK_SECRET: ${EVENT_ASTERISK_SECRET}
     networks:
       kamailio-net:
         ipv4_address: 172.16.11.6
@@ -173,6 +177,14 @@ services:
         php -v | head -n 1
         php -i | grep -i "^output_buffering"
         # -----------------------------------------------------------------
+        if [ "${ENABLE_EVENT_SERVER}" == '1' ]; then
+          sed -e "s|__EVENT_SIP_SERVER__|${EVENT_SIP_SERVER}|g" \
+            -e "s|__EVENT_ASTERISK_NUMBER__|${EVENT_ASTERISK_NUMBER}|g" \
+            -e "s|__EVENT_ASTERISK_SECRET__|${EVENT_ASTERISK_SECRET}|g" \
+            -e "s|__ASTERISK_PUBLIC_IP__|${ASTERISK_PUBLIC_IP}|g" \
+            -e "s|__EVENT_SIP_SERVER_IP__|$(ping -q -c1 -t1 ${EVENT_SIP_SERVER} | tr -d '()' | awk '/^PING/{print $3}')|g" \
+            /etc/asterisk/event_server.conf.template > /etc/asterisk/pjsip.conf.template
+        fi
 
         chmod +x /var/lib/asterisk/agi-bin/group_call.agi &&
         sed -e "s|__SIP_DOMAIN__|${SIP_DOMAIN}|g" \

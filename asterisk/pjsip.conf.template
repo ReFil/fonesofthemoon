@@ -56,3 +56,5 @@ type=identify
 endpoint=kamailio_endpoint
 # Now kamailio addr is fixed in docker we can probably just lock this (might regret it lmao)
 match=172.16.11.4
+
+
