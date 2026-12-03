@@ -140,6 +140,7 @@ services:
       EVENT_SIP_SERVER: ${EVENT_SIP_SERVER}
       EVENT_ASTERISK_NUMBER: ${EVENT_ASTERISK_NUMBER}
       EVENT_ASTERISK_SECRET: ${EVENT_ASTERISK_SECRET}
+      EVENT_SIP_SERVER_IP: ${EVENT_SIP_SERVER_IP}
     networks:
       kamailio-net:
         ipv4_address: 172.16.11.6
@@ -148,6 +149,7 @@ services:
       - "20000-20100:20000-20100/udp"
     volumes:
       - /mnt/Main/apps/phones-config/asterisk/pjsip.conf.template:/etc/asterisk/pjsip.conf.template
+      - /mnt/Main/apps/phones-config/asterisk/event_server.conf.template:/etc/asterisk/event_server.conf.template
       - /mnt/Main/apps/phones-config/asterisk/rtp.conf:/etc/asterisk/rtp.conf
       - /mnt/Main/apps/phones-config/asterisk/asterisk.conf:/etc/asterisk/asterisk.conf
       - /mnt/Main/apps/phones-config/asterisk/extensions.conf.template:/etc/asterisk/extensions.conf.template
@@ -176,14 +178,15 @@ services:
 
         php -v | head -n 1
         php -i | grep -i "^output_buffering"
+
         # -----------------------------------------------------------------
         if [ "${ENABLE_EVENT_SERVER}" == '1' ]; then
           sed -e "s|__EVENT_SIP_SERVER__|${EVENT_SIP_SERVER}|g" \
             -e "s|__EVENT_ASTERISK_NUMBER__|${EVENT_ASTERISK_NUMBER}|g" \
             -e "s|__EVENT_ASTERISK_SECRET__|${EVENT_ASTERISK_SECRET}|g" \
             -e "s|__ASTERISK_PUBLIC_IP__|${ASTERISK_PUBLIC_IP}|g" \
-            -e "s|__EVENT_SIP_SERVER_IP__|192.168.86.153|g" \
-            /etc/asterisk/event_server.conf.template > /etc/asterisk/pjsip.conf.template
+            -e "s|__EVENT_SIP_SERVER_IP__|${EVENT_SIP_SERVER_IP}|g" \
+            /etc/asterisk/event_server.conf.template >> /etc/asterisk/pjsip.conf.template
         fi
 
         chmod +x /var/lib/asterisk/agi-bin/group_call.agi &&
