@@ -182,7 +182,7 @@ services:
             -e "s|__EVENT_ASTERISK_NUMBER__|${EVENT_ASTERISK_NUMBER}|g" \
             -e "s|__EVENT_ASTERISK_SECRET__|${EVENT_ASTERISK_SECRET}|g" \
             -e "s|__ASTERISK_PUBLIC_IP__|${ASTERISK_PUBLIC_IP}|g" \
-            -e "s|__EVENT_SIP_SERVER_IP__|$(ping -q -c1 -t1 ${EVENT_SIP_SERVER} | tr -d '()' | awk '/^PING/{print $3}')|g" \
+            -e "s|__EVENT_SIP_SERVER_IP__|192.168.86.153|g" \
             /etc/asterisk/event_server.conf.template > /etc/asterisk/pjsip.conf.template
         fi
 
