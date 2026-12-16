@@ -40,6 +40,7 @@ aors=kamailio_aor
 send_pai=yes
 trust_id_outbound=yes
 media_address=__ASTERISK_LOCAL_IP__
+signalling_address=__ASTERISK_LOCAL_IP__
 from_domain=__SIP_DOMAIN__
 direct_media=no
 rtp_symmetric=yes
