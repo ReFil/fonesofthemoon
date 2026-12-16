@@ -1,7 +1,7 @@
 [transport-udp-lan]
 type=transport
 protocol=udp
-bind=0.0.0.0:__ASTERISK_SIP_PORT__
+bind=__ASTERISK_LOCAL_IP__:__ASTERISK_SIP_PORT__
 # Given all the addresses this is gonna encounter are marked as LAN addresses this is probably superfluois
 external_media_address=__ASTERISK_LOCAL_IP__
 external_signaling_address=__ASTERISK_LOCAL_IP__
