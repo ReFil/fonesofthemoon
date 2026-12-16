@@ -90,6 +90,7 @@ services:
             -e "s|__SIP_DOMAIN__|${SIP_DOMAIN}|g" \
             -e "s|__KAMAILIO_SIP_PORT__|${KAMAILIO_SIP_PORT}|g" \
             -e "s|__ASTERISK_PUBLIC_IP__|${ASTERISK_PUBLIC_IP}|g" \
+            -e "s|__ASTERISK_LOCAL_IP__|${ASTERISK_LOCAL_IP}|g" \
             /etc/kamailio/kamailio.cfg.template > /etc/kamailio/kamailio.cfg &&
         exec kamailio -DD -E
       '
