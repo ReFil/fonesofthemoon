@@ -1,7 +1,7 @@
 [transport-udp-lan]
 type=transport
 protocol=udp
-bind=0.0.0.0:5062
+bind=0.0.0.0:__ASTERISK_SIP_PORT_2__
 # Given all the addresses this is gonna encounter are marked as LAN addresses this is probably superfluois
 external_media_address=__ASTERISK_LOCAL_IP__
 external_signaling_address=__ASTERISK_LOCAL_IP__
@@ -15,7 +15,7 @@ type=registration
 transport=transport-udp-lan
 outbound_auth=kamailio_auth
 server_uri=sip:__SIP_DOMAIN__:__KAMAILIO_SIP_PORT__
-client_uri=sip:__ASTERISK_NUMBER__@__SIP_DOMAIN__:5062
+client_uri=sip:__ASTERISK_NUMBER__@__SIP_DOMAIN__:__ASTERISK_SIP_PORT_2__
 contact_user=__ASTERISK_NUMBER__
 retry_interval=60
 

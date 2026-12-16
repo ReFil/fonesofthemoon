@@ -147,6 +147,7 @@ services:
         ipv4_address: 172.16.11.6
     ports:
       - ${ASTERISK_SIP_PORT}:${ASTERISK_SIP_PORT}/udp
+      - ${ASTERISK_SIP_PORT_2}:${ASTERISK_SIP_PORT_2}/udp
       - "20000-20100:20000-20100/udp"
     volumes:
       - /mnt/Main/apps/phones-config/asterisk/pjsip.conf.template:/etc/asterisk/pjsip.conf.template
@@ -190,6 +191,7 @@ services:
             -e "s|__ASTERISK_SECRET__|${ASTERISK_SECRET}|g" \
             -e "s|__ASTERISK_PUBLIC_IP__|${ASTERISK_PUBLIC_IP}|g" \
             -e "s|__ASTERISK_SIP_PORT__|${ASTERISK_SIP_PORT}|g" \
+            -e "s|__ASTERISK_SIP_PORT_2__|${ASTERISK_SIP_PORT_2}|g" \
             -e "s|__ASTERISK_LOCAL_IP__|${ASTERISK_LOCAL_IP}|g" \
             /etc/asterisk/pjsip.conf.template > /etc/asterisk/pjsip.conf &&
         sed -e "s|__SIP_DOMAIN__|${SIP_DOMAIN}|g" \
