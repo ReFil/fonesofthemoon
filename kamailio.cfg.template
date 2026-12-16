@@ -15,7 +15,8 @@ auto_aliases=no
 #!define ASTERISK_TRUSTED_SRC "172.16.11.1" 
 
 listen=udp:0.0.0.0:__KAMAILIO_SIP_PORT__ 
-advertise __ASTERISK_PUBLIC_IP__:__KAMAILIO_SIP_PORT__
+advertise __ASTERISK_LOCAL_IP__:__KAMAILIO_SIP_PORT__
+alias="__ASTERISK_LOCAL_IP__:__KAMAILIO_SIP_PORT__"
 alias="__ASTERISK_PUBLIC_IP__:__KAMAILIO_SIP_PORT__"
 alias="__SIP_DOMAIN__:__KAMAILIO_SIP_PORT__"
 
@@ -90,7 +91,7 @@ request_route {
 
 
     if (!is_method("REGISTER")) {
-        record_route_advertised_address("__ASTERISK_PUBLIC_IP__:__KAMAILIO_SIP_PORT__");
+        record_route_advertised_address("__ASTERISK_LOCAL_IP__:__KAMAILIO_SIP_PORT__");
     }
 
     if (is_method("REGISTER")) {
