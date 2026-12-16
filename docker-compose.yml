@@ -192,6 +192,7 @@ services:
             /etc/asterisk/pjsip.conf.template > /etc/asterisk/pjsip.conf &&
         sed -e "s|__SIP_DOMAIN__|${SIP_DOMAIN}|g" \
             -e "s|__ASTERISK_NUMBER__|${ASTERISK_NUMBER}|g" \
+            -e "s|__EVENT_ASTERISK_NUMBER__|${EVENT_ASTERISK_NUMBER}|g" \
             /etc/asterisk/extensions.conf.template > /etc/asterisk/extensions.conf
 
         if [ "${ENABLE_EVENT_SERVER}" -eq "1" ]; then
