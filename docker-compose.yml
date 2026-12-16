@@ -201,6 +201,7 @@ services:
               -e "s|__EVENT_ASTERISK_NUMBER__|${EVENT_ASTERISK_NUMBER}|g" \
               -e "s|__EVENT_ASTERISK_SECRET__|${EVENT_ASTERISK_SECRET}|g" \
               -e "s|__ASTERISK_PUBLIC_IP__|${ASTERISK_PUBLIC_IP}|g" \
+              -e "s|__ASTERISK_SIP_PORT__|${ASTERISK_SIP_PORT}|g" \
               -e "s|__EVENT_SIP_SERVER_IP__|${EVENT_SIP_SERVER_IP}|g" \
               /etc/asterisk/event_server_pjsip.template >> /etc/asterisk/pjsip.conf
         fi

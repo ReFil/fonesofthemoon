@@ -1,3 +1,18 @@
+[transport-udp-wan]
+type=transport
+protocol=udp
+bind=0.0.0.0:__ASTERISK_SIP_PORT__
+# Given all the addresses this is gonna encounter are marked as LAN addresses this is probably superfluois
+external_media_address=__ASTERISK_PUBLIC_IP__
+external_signaling_address=__ASTERISK_PUBLIC_IP__
+# Docker network
+local_net=172.16.11.0/24
+# My LAN
+local_net=192.168.1.0/24
+# Wg clients
+local_net=10.8.0.0/24
+
+
 [event]
 type=registration
 transport=transport-udp
@@ -15,7 +30,7 @@ password=__EVENT_ASTERISK_SECRET__
 
 [event_endpoint]
 type=endpoint
-transport=transport-udp
+transport=transport-udp-wan
 context=from-event
 disallow=all
 allow=ulaw
