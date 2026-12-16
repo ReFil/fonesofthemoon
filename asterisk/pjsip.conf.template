@@ -15,7 +15,7 @@ type=registration
 transport=transport-udp-lan
 outbound_auth=kamailio_auth
 server_uri=sip:__SIP_DOMAIN__:__KAMAILIO_SIP_PORT__
-client_uri=sip:__ASTERISK_NUMBER__@__SIP_DOMAIN__:__KAMAILIO_SIP_PORT__
+client_uri=sip:__ASTERISK_NUMBER__@__SIP_DOMAIN__:5062
 contact_user=__ASTERISK_NUMBER__
 retry_interval=60
 
