@@ -6,7 +6,7 @@ exten => __ASTERISK_NUMBER__,1,Answer(1000)
  same => n,Goto(switchlocal,${Digits},1)
 
 [from-event]
-exten => __ASTERISK_NUMBER__,1,Answer(1000)
+exten => __EVENT_ASTERISK_NUMBER__,1,Answer(1000)
  same => n,NoOp(Inbound call from number ${CALLERID(num)})
  same => n,Read(Digits,custom/hello&custom/fones&custom/dialext&custom/hash&custom/holdtobe&custom/location)
  same => n,GotoIf($["${Digits}"=""]?timeout,s,1)
