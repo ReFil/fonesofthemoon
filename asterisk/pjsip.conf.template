@@ -12,7 +12,7 @@ local_net=10.8.0.0/24
 
 [kamailio]
 type=registration
-transport=transport-udp
+transport=transport-udp-lan
 outbound_auth=kamailio_auth
 server_uri=sip:__SIP_DOMAIN__:__KAMAILIO_SIP_PORT__
 client_uri=sip:__ASTERISK_NUMBER__@__SIP_DOMAIN__:__KAMAILIO_SIP_PORT__

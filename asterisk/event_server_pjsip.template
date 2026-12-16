@@ -15,7 +15,7 @@ local_net=10.8.0.0/24
 
 [event]
 type=registration
-transport=transport-udp
+transport=transport-udp-lan
 outbound_auth=event_auth
 server_uri=sip:__EVENT_SIP_SERVER__
 client_uri=sip:__EVENT_ASTERISK_NUMBER__@__EVENT_SIP_SERVER__
