@@ -41,6 +41,7 @@ outbound_auth=event_auth
 aors=event_aor
 media_address=__ASTERISK_PUBLIC_IP__
 from_domain=__EVENT_SIP_SERVER__
+from_user=__EVENT_ASTERISK_NUMBER__
 direct_media=no
 rtp_symmetric=yes
 force_rport=yes
