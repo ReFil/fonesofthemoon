@@ -8,7 +8,7 @@ $dbName = getenv('DB_NAME') ?: 'kamailio';
 $dbUser = getenv('DB_USER') ?: 'kamailio';
 $dbPass = getenv('DB_PASSWORD') ?: '';
 $endpoint = getenv('DIALOUT_ENDPOINT') ?: 'kamailio_endpoint';
-$event_en = getenv('EVENT_SERVER_ENABLED') ?: '0';
+$event_en = getenv('ENABLE_EVENT_SERVER') ?: '0';
 
 // Functions taken from https://www.voip-info.org/asterisk-agi-php/
 
