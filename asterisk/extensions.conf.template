@@ -49,7 +49,7 @@ exten => s,1,NoOp(Calling the Moon)
  same => n,Hangup()
 
 [portal]
-exten => s,1,Playback(custom/portalsong)
+exten => s,1,Playback(custom/radiosong)
  same => n,Hangup()
 
 
