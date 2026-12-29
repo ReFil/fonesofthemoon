@@ -67,5 +67,5 @@ exten => s,1,NoOp(Starting group call for group ${Digits})
 
 [encouragement]
 exten => s,1,NoOp(Starting encouragement)
- same => n,Playback(custom/encouragement/${RAND(1,4)})
+ same => n,Playback(custom/encouragement/${RAND(1,7)})
  same => n,Hangup()
